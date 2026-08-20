@@ -1,0 +1,145 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #f4f5f7;
+  --card-bg: #fff;
+  --text: #222;
+  --muted: #666;
+  --border: #e0e0e0;
+  --header-bg: #2f3b52;
+}
+body.dark {
+  --bg: #1b1f27;
+  --card-bg: #262b36;
+  --text: #eee;
+  --muted: #aaa;
+  --border: #3a3f4b;
+  --header-bg: #161a22;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+header {
+  background: var(--header-bg);
+  color: #fff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+header h1 { font-size: 20px; margin: 0; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+#addTaskBtn {
+  background: #4caf50; color: #fff; border: none; padding: 10px 16px;
+  border-radius: 6px; font-size: 14px; cursor: pointer;
+}
+#addTaskBtn:hover { background: #43a047; }
+#darkToggle {
+  background: transparent; border: 1px solid rgba(255,255,255,0.4);
+  color: #fff; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 14px;
+}
+main { max-width: 750px; margin: 24px auto; padding: 0 16px 60px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.toolbar input[type="text"] {
+  flex: 1; min-width: 150px; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font-size: 14px;
+}
+.toolbar select {
+  padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+}
+.counter { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+#taskList { display: flex; flex-direction: column; gap: 10px; }
+.empty-state { text-align: center; color: var(--muted); padding: 40px 0; }
+.task-card {
+  background: var(--card-bg); border-radius: 8px; padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: flex;
+  justify-content: space-between; align-items: flex-start; gap: 10px;
+  border-left: 4px solid #ccc; animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.task-card.priority-high { border-left-color: #e53935; }
+.task-card.priority-medium { border-left-color: #fb8c00; }
+.task-card.priority-low { border-left-color: #43a047; }
+.task-checkbox {
+  margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0;
+  cursor: pointer; accent-color: #4caf50;
+}
+.task-info { flex: 1; min-width: 0; }
+.task-title { font-weight: 600; margin: 0 0 4px; }
+.task-desc { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.task-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+.meta-tag {
+  background: var(--bg); border: 1px solid var(--border); padding: 2px 8px;
+  border-radius: 10px; color: var(--muted);
+}
+.meta-tag.overdue { background: #ffebee; color: #c62828; border-color: #ffcdd2; }
+body.dark .meta-tag.overdue { background: #3a2020; color: #ff8a80; border-color: #5c2b2b; }
+.task-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.task-actions button {
+  border: none; background: var(--bg); color: var(--text); padding: 6px 10px;
+  border-radius: 5px; cursor: pointer; font-size: 12px;
+}
+.btn-edit { background: #fff3e0; color: #e65100; }
+.btn-delete { background: #ffebee; color: #c62828; }
+.task-actions button:hover { filter: brightness(0.95); }
+.task-card.completed { opacity: 0.55; }
+.task-card.completed .task-title { text-decoration: line-through; }
+#overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  align-items: center; justify-content: center; z-index: 100; padding: 16px;
+}
+#overlay.active { display: flex; }
+#modal {
+  background: var(--card-bg); color: var(--text); border-radius: 10px;
+  width: 100%; max-width: 400px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+#modal h2 { margin: 0 0 16px; font-size: 18px; }
+#modal label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
+#modal input, #modal textarea, #modal select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 14px; margin-bottom: 14px; font-family: inherit;
+  background: var(--bg); color: var(--text);
+}
+#modal textarea { resize: vertical; min-height: 60px; }
+.field-row { display: flex; gap: 10px; }
+.field-row > div { flex: 1; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.modal-actions button {
+  padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px;
+}
+#cancelBtn { background: var(--bg); color: var(--text); }
+#saveBtn { background: #4caf50; color: #fff; }
+#confirmModal {
+  background: var(--card-bg); color: var(--text); border-radius: 10px;
+  width: 100%; max-width: 320px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+#confirmModal p { font-size: 14px; margin: 0 0 16px; }
+#confirmModal .modal-actions button:last-child { background: #e53935; color: #fff; }
+#confirmModal .modal-actions button:first-child { background: var(--bg); color: var(--text); }
+#toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #2f3b52; color: #fff; padding: 10px 16px; border-radius: 8px;
+  font-size: 13px; display: flex; align-items: center; gap: 12px; opacity: 0;
+  pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 200;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+#toast button {
+  background: #4caf50; border: none; color: #fff; padding: 5px 10px;
+  border-radius: 5px; font-size: 12px; cursor: pointer;
+}
+@media (max-width: 480px) {
+  header { padding: 12px 14px; flex-wrap: wrap; }
+  header h1 { font-size: 17px; }
+  #addTaskBtn { padding: 8px 12px; font-size: 13px; }
+  .task-card { flex-direction: column; }
+  .task-actions { width: 100%; justify-content: flex-end; }
+  .field-row { flex-direction: column; gap: 0; }
+}

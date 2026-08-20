@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>My Tasks</h1>
+  <div class="header-right">
+    <button id="darkToggle">🌙</button>
+    <button id="addTaskBtn">+ Add Task</button>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Search tasks..." />
+    <select id="filterStatus">
+      <option value="all">All</option>
+      <option value="active">Active</option>
+      <option value="completed">Completed</option>
+    </select>
+    <select id="filterCategory">
+      <option value="all">All categories</option>
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Other">Other</option>
+    </select>
+    <select id="sortBy">
+      <option value="created">Sort: Newest</option>
+      <option value="due">Sort: Due date</option>
+      <option value="priority">Sort: Priority</option>
+      <option value="alpha">Sort: A–Z</option>
+    </select>
+  </div>
+  <div class="counter" id="counter"></div>
+  <div id="taskList"></div>
+</main>
+
+<div id="overlay">
+  <div id="modal">
+    <h2 id="modalTitle">Add Task</h2>
+    <label for="taskTitleInput">Title</label>
+    <input id="taskTitleInput" type="text" placeholder="Task title" />
+    <label for="taskDescInput">Description</label>
+    <textarea id="taskDescInput" placeholder="Optional details"></textarea>
+    <div class="field-row">
+      <div>
+        <label for="taskDueInput">Due date</label>
+        <input id="taskDueInput" type="date" />
+      </div>
+      <div>
+        <label for="taskPriorityInput">Priority</label>
+        <select id="taskPriorityInput">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+    </div>
+    <label for="taskCategoryInput">Category</label>
+    <select id="taskCategoryInput">
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Other">Other</option>
+    </select>
+    <div class="modal-actions">
+      <button id="cancelBtn">Cancel</button>
+      <button id="saveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:101; padding:16px;">
+  <div id="confirmModal">
+    <p>Delete this task? This can't be undone from here, but you'll get a quick chance below.</p>
+    <div class="modal-actions">
+      <button id="confirmCancel">Cancel</button>
+      <button id="confirmDelete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">
+  <span id="toastMsg"></span>
+  <button id="toastUndo">Undo</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
